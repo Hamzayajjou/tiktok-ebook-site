@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Formula — L'e-book TikTok qui change tout</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #FF0050;
+  --pink2: #FF3370;
+  --pink-glow: rgba(255,0,80,0.18);
+  --cyan: #00F2EA;
+  --cyan-glow: rgba(0,242,234,0.12);
+  --black: #060608;
+  --dark: #0C0C0F;
+  --card: #111115;
+  --card2: #16161B;
+  --card-hover: #1A1A21;
+  --border: #1E1E26;
+  --border-bright: #2A2A35;
+  --white: #F2F2F8;
+  --white-dim: rgba(242,242,248,0.6);
+  --white-faint: rgba(242,242,248,0.35);
+  --muted: #666672;
+  --gold: #FFD060;
+  --gold-glow: rgba(255,208,96,0.15);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:'Outfit', sans-serif;
+  overflow-x:hidden;
+  cursor:none;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--black); }
+::-webkit-scrollbar-thumb { background:rgba(255,0,80,0.3); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:rgba(255,0,80,0.5); }
+
+/* CURSOR */
+.cursor {
+  position:fixed; width:10px; height:10px;
+  background:var(--pink); border-radius:50%;
+  pointer-events:none; z-index:9999;
+  transition:transform 0.12s cubic-bezier(.23,1,.32,1), opacity 0.2s;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:screen;
+}
+.cursor-ring {
+  position:fixed; width:34px; height:34px;
+  border:1.5px solid rgba(255,0,80,0.35); border-radius:50%;
+  pointer-events:none; z-index:9998;
+  transition:transform 0.06s, width 0.22s cubic-bezier(.23,1,.32,1), height 0.22s cubic-bezier(.23,1,.32,1);
+  transform:translate(-50%,-50%);
+}
+
+/* NOISE */
+body::after {
+  content:''; position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:9997; opacity:.6;
+}
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 44px;
+  background:rgba(6,6,8,0.75);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  border-bottom:1px solid rgba(255,0,80,0.1);
+  transition:padding 0.35s ease, background 0.35s ease;
+}
+nav.scrolled {
+  padding:10px 44px;
+  background:rgba(6,6,8,0.94);
+  border-bottom-color:rgba(255,0,80,0.18);
+}
+.nav-logo {
+  font-family:'Syne',sans-serif; font-weight:800; font-size:19px; letter-spacing:2px;
+  background:linear-gradient(90deg,var(--pink) 0%,#FF6B8A 50%,var(--cyan) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.nav-right { display:flex; align-items:center; gap:20px; }
+.nav-price {
+  font-size:13px; color:var(--muted);
+  padding:6px 14px; background:rgba(255,255,255,0.03);
+  border:1px solid var(--border-bright); border-radius:var(--radius-sm);
+}
+.nav-price span { color:var(--white); font-weight:700; }
+.nav-btn {
+  background:linear-gradient(135deg,var(--pink),var(--pink2));
+  color:#fff; border:none; padding:10px 24px; border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif; font-weight:700; font-size:13px;
+  cursor:pointer; text-decoration:none; transition:all 0.25s; letter-spacing:0.4px;
+  box-shadow:0 4px 20px rgba(255,0,80,0.25);
+}
+.nav-btn:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(255,0,80,0.45); filter:brightness(1.1); }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:140px 24px 90px; position:relative; overflow:hidden;
+}
+.orb { position:absolute; border-radius:50%; filter:blur(100px); pointer-events:none; animation:orbFloat 10s ease-in-out infinite; }
+.orb1 { width:600px; height:600px; background:rgba(255,0,80,0.09); top:-140px; left:-140px; animation-delay:0s; }
+.orb2 { width:480px; height:480px; background:rgba(0,242,234,0.06); bottom:-120px; right:-120px; animation-delay:-4s; }
+.orb3 { width:320px; height:320px; background:rgba(255,0,80,0.05); bottom:35%; left:18%; animation-delay:-7s; }
+.orb4 { width:200px; height:200px; background:rgba(255,208,96,0.04); top:30%; right:15%; animation-delay:-2s; }
+
+@keyframes orbFloat {
+  0%,100% { transform:translate(0,0) scale(1); }
+  33% { transform:translate(28px,-22px) scale(1.04); }
+  66% { transform:translate(-18px,28px) scale(0.97); }
+}
+
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,0,80,0.03) 1px, transparent 1px),linear-gradient(90deg, rgba(255,0,80,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%, black 0%, transparent 75%);
+  animation:gridPulse 5s ease-in-out infinite;
+}
+@keyframes gridPulse { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
+
+.hero-content { position:relative; z-index:2; }
+
+.live-badge {
+  display:inline-flex; align-items:center; gap:9px;
+  background:rgba(255,0,80,0.08); border:1px solid rgba(255,0,80,0.22);
+  padding:8px 18px; border-radius:100px;
+  font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--pink); margin-bottom:32px;
+  animation:fadeSlideUp 0.8s cubic-bezier(.23,1,.32,1) both;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 30px rgba(255,0,80,0.08), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.live-dot { width:6px; height:6px; background:var(--pink); border-radius:50%; animation:livePulse 1.8s ease infinite; flex-shrink:0; }
+@keyframes livePulse { 0%,100% { box-shadow:0 0 0 0 rgba(255,0,80,0.7); } 50% { box-shadow:0 0 0 6px rgba(255,0,80,0); } }
+
+.hero-title {
+  font-family:'Syne',sans-serif; font-size:clamp(54px,12vw,132px);
+  font-weight:800; line-height:0.9; letter-spacing:-2px; margin-bottom:24px;
+  animation:fadeSlideUp 0.8s cubic-bezier(.23,1,.32,1) 0.08s both;
+}
+.hero-title .t1 { display:block; color:var(--white); }
+.hero-title .t2 {
+  display:block;
+  background:linear-gradient(135deg,var(--pink) 0%,#FF6B8A 35%,var(--cyan) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  background-size:200%; animation:gradShift 5s ease infinite;
+  filter:drop-shadow(0 0 40px rgba(255,0,80,0.25));
+}
+@keyframes gradShift { 0%,100% { background-position:0%; } 50% { background-position:100%; } }
+.hero-title .t3 { display:block; color:var(--white); }
+
+.hero-sub {
+  font-size:clamp(15px,2.2vw,19px); color:var(--white-dim);
+  font-weight:300; max-width:540px; margin:0 auto 44px; line-height:1.8;
+  animation:fadeSlideUp 0.8s cubic-bezier(.23,1,.32,1) 0.16s both;
+}
+.hero-sub b { color:var(--cyan); font-weight:600; }
+
+.hero-cta { animation:fadeSlideUp 0.8s cubic-bezier(.23,1,.32,1) 0.24s both; }
+
+.btn-main {
+  display:inline-flex; align-items:center; gap:12px;
+  background:linear-gradient(135deg, var(--pink) 0%, #D4003A 100%);
+  color:#fff; padding:20px 50px; border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif; font-size:17px; font-weight:700;
+  text-decoration:none; border:none; cursor:pointer;
+  position:relative; overflow:hidden;
+  transition:all 0.3s cubic-bezier(.23,1,.32,1);
+  box-shadow:0 6px 40px rgba(255,0,80,0.35), 0 1px 0 rgba(255,255,255,0.12) inset;
+  letter-spacing:0.3px;
+}
+.btn-main::before {
+  content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transition:left 0.55s;
+}
+.btn-main:hover::before { left:100%; }
+.btn-main:hover { transform:translateY(-4px); box-shadow:0 12px 56px rgba(255,0,80,0.5), 0 1px 0 rgba(255,255,255,0.12) inset; }
+.btn-main:active { transform:translateY(-1px); }
+
+.hero-note { margin-top:16px; display:flex; align-items:center; justify-content:center; gap:7px; font-size:12px; color:var(--muted); letter-spacing:0.3px; }
+.hero-note span { color:var(--cyan); }
+
+.floating-stats {
+  display:inline-flex; gap:0; margin-top:80px;
+  animation:fadeSlideUp 0.8s cubic-bezier(.23,1,.32,1) 0.32s both;
+  background:rgba(255,255,255,0.02); border:1px solid var(--border-bright);
+  border-radius:var(--radius-lg); overflow:hidden; backdrop-filter:blur(12px);
+}
+.fstat { text-align:center; padding:22px 44px; position:relative; }
+.fstat:not(:last-child)::after { content:''; position:absolute; right:0; top:20%; bottom:20%; width:1px; background:var(--border-bright); }
+.fstat-num {
+  font-family:'Syne',sans-serif; font-weight:800; font-size:36px; line-height:1;
+  background:linear-gradient(135deg,var(--pink),var(--cyan));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.fstat-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:2.5px; margin-top:6px; }
+
+/* TICKER */
+.ticker {
+  background:var(--dark); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  padding:13px 0; overflow:hidden; white-space:nowrap; position:relative;
+}
+.ticker::before, .ticker::after { content:''; position:absolute; top:0; bottom:0; width:120px; z-index:2; pointer-events:none; }
+.ticker::before { left:0; background:linear-gradient(90deg,var(--dark),transparent); }
+.ticker::after { right:0; background:linear-gradient(-90deg,var(--dark),transparent); }
+.ticker-inner { display:inline-flex; gap:48px; animation:tickerScroll 26s linear infinite; }
+@keyframes tickerScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+.ticker-item { display:inline-flex; align-items:center; gap:10px; font-size:12px; color:var(--muted); letter-spacing:0.2px; }
+.ticker-item b { color:var(--white); font-weight:600; }
+.ticker-sep { color:var(--pink); font-size:16px; opacity:0.7; }
+
+/* SECTIONS */
+.section { padding:100px 24px; }
+.container { max-width:1060px; margin:0 auto; }
+.s-label {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:10px; letter-spacing:3.5px; text-transform:uppercase;
+  color:var(--pink); font-weight:700; margin-bottom:14px;
+}
+.s-label::before { content:''; width:20px; height:1px; background:var(--pink); opacity:0.5; }
+.s-title { font-family:'Syne',sans-serif; font-size:clamp(32px,5.5vw,62px); font-weight:800; line-height:1.02; margin-bottom:18px; letter-spacing:-0.5px; }
+.s-body { font-size:16px; color:var(--white-dim); font-weight:300; max-width:580px; line-height:1.85; }
+
+/* PROBLEM */
+.prob-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:56px; }
+.prob-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--radius-md); padding:28px 26px;
+  position:relative; overflow:hidden; transition:all 0.35s cubic-bezier(.23,1,.32,1);
+}
+.prob-card::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 80% 20%, rgba(255,0,80,0.04), transparent 60%);
+  opacity:0; transition:opacity 0.35s;
+}
+.prob-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--cyan),transparent);
+  transform:scaleX(0); transform-origin:left; transition:transform 0.45s cubic-bezier(.23,1,.32,1);
+}
+.prob-card:hover { border-color:rgba(255,0,80,0.28); transform:translateY(-5px); background:var(--card-hover); box-shadow:0 16px 40px rgba(0,0,0,0.4); }
+.prob-card:hover::before { opacity:1; }
+.prob-card:hover::after { transform:scaleX(1); }
+.prob-icon { font-size:24px; margin-bottom:14px; }
+.prob-card h3 { font-size:14px; font-weight:700; margin-bottom:9px; }
+.prob-card p { font-size:13px; color:var(--muted); line-height:1.7; }
+
+/* CHAPTERS */
+.chap-section { background:var(--dark); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.chap-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:56px; border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; }
+.chap { padding:36px 34px; border-right:1px solid var(--border); border-bottom:1px solid var(--border); position:relative; overflow:hidden; transition:background 0.3s; }
+.chap:nth-child(even) { border-right:none; }
+.chap:nth-last-child(-n+2) { border-bottom:none; }
+.chap:hover { background:rgba(255,0,80,0.025); }
+.chap-big { font-family:'Syne',sans-serif; font-weight:800; font-size:72px; line-height:1; color:rgba(255,0,80,0.06); position:absolute; top:12px; right:20px; transition:color 0.3s; }
+.chap:hover .chap-big { color:rgba(255,0,80,0.1); }
+.chap-tag { display:inline-block; background:rgba(0,242,234,0.07); color:var(--cyan); border:1px solid rgba(0,242,234,0.18); padding:3px 10px; border-radius:4px; font-size:9px; letter-spacing:2.5px; text-transform:uppercase; font-weight:700; margin-bottom:14px; }
+.chap h3 { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; margin-bottom:10px; }
+.chap p { font-size:12.5px; color:var(--muted); line-height:1.75; }
+.chap ul { list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+.chap ul li { font-size:12px; color:var(--white-faint); padding-left:16px; position:relative; transition:color 0.2s; }
+.chap ul li::before { content:'→'; position:absolute; left:0; color:rgba(255,0,80,0.5); font-size:10px; top:1px; transition:color 0.2s; }
+.chap:hover ul li { color:rgba(242,242,248,0.5); }
+.chap:hover ul li::before { color:var(--pink); }
+.bonus-card { grid-column:1/-1; background:linear-gradient(135deg,rgba(255,208,96,0.04),rgba(255,0,80,0.04)); border:1px solid rgba(255,208,96,0.18) !important; }
+.bonus-tag { background:rgba(255,208,96,0.08) !important; color:var(--gold) !important; border-color:rgba(255,208,96,0.2) !important; }
+
+/* TESTIMONIALS */
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:56px; }
+.testi { background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); padding:30px; position:relative; overflow:hidden; transition:all 0.35s cubic-bezier(.23,1,.32,1); }
+.testi:hover { transform:translateY(-5px); border-color:rgba(255,0,80,0.22); background:var(--card-hover); box-shadow:0 20px 48px rgba(0,0,0,0.5); }
+.testi::before { content:'C'; font-family:'Syne',sans-serif; font-size:100px; line-height:1; color:rgba(255,0,80,0.06); position:absolute; top:6px; right:18px; transition:color 0.3s; }
+.testi:hover::before { color:rgba(255,0,80,0.11); }
+.stars { color:var(--gold); font-size:12px; letter-spacing:4px; margin-bottom:16px; text-shadow:0 0 12px rgba(255,208,96,0.4); }
+.testi-txt { font-size:13.5px; color:rgba(242,242,248,0.72); line-height:1.8; margin-bottom:20px; font-style:italic; font-weight:300; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-av { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0; font-family:'Syne',sans-serif; border:1px solid rgba(255,255,255,0.06); }
+.testi-info h4 { font-size:13px; font-weight:700; }
+.testi-info p { font-size:11px; color:var(--muted); margin-top:1px; }
+.testi-badge { display:inline-block; background:rgba(0,242,234,0.07); color:var(--cyan); border:1px solid rgba(0,242,234,0.14); padding:2px 9px; border-radius:4px; font-size:9px; font-weight:700; margin-top:5px; text-transform:uppercase; letter-spacing:1px; }
+
+/* BONUS SECTION */
+.bonus-section { background:var(--dark); border-top:1px solid var(--border); }
+.bonus-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:56px; }
+.bonus-item { background:var(--card2); border:1px solid rgba(255,208,96,0.12); border-radius:var(--radius-md); padding:32px; position:relative; overflow:hidden; transition:all 0.35s cubic-bezier(.23,1,.32,1); }
+.bonus-item:hover { border-color:rgba(255,208,96,0.3); transform:translateY(-4px); box-shadow:0 0 0 1px rgba(255,208,96,0.08), 0 16px 40px rgba(0,0,0,0.5); }
+.bonus-item::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--gold),rgba(255,208,96,0.2),transparent); }
+.bonus-item::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 10% 0%, rgba(255,208,96,0.04), transparent 55%); opacity:0; transition:opacity 0.35s; }
+.bonus-item:hover::after { opacity:1; }
+.bonus-item-icon { font-size:28px; margin-bottom:16px; }
+.bonus-item h3 { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; margin-bottom:9px; }
+.bonus-item p { font-size:13px; color:var(--muted); line-height:1.7; }
+.bonus-item .val { font-size:11px; color:var(--gold); font-weight:700; margin-top:16px; letter-spacing:0.5px; text-transform:uppercase; display:inline-flex; align-items:center; gap:6px; }
+.bonus-item .val::before { content:''; width:16px; height:1px; background:var(--gold); opacity:0.4; }
+
+/* PRICING */
+.pricing-wrap { max-width:510px; margin:56px auto 0; }
+.pricing-card {
+  background:linear-gradient(160deg, var(--card) 0%, rgba(18,18,24,1) 100%);
+  border:1px solid rgba(255,0,80,0.22); border-radius:var(--radius-xl); padding:46px;
+  position:relative; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.02), 0 0 100px rgba(255,0,80,0.07), 0 40px 80px rgba(0,0,0,0.5);
+}
+.pricing-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),var(--pink),transparent); background-size:200%; animation:shimmer 4s linear infinite; }
+.pricing-card::after { content:''; position:absolute; top:-1px; left:50%; transform:translateX(-50%); width:120px; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent); }
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+.pricing-pill { position:absolute; top:22px; right:22px; background:linear-gradient(135deg,var(--pink),var(--pink2)); color:#fff; padding:5px 14px; border-radius:6px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; box-shadow:0 4px 16px rgba(255,0,80,0.3); }
+.pricing-name { font-family:'Syne',sans-serif; font-size:21px; font-weight:800; margin-bottom:6px; }
+.pricing-desc { font-size:12px; color:var(--muted); margin-bottom:28px; letter-spacing:0.2px; }
+.price-row { display:flex; align-items:flex-end; gap:6px; margin-bottom:6px; }
+.price-old { font-size:17px; color:rgba(102,102,114,0.7); text-decoration:line-through; margin-bottom:6px; }
+.price-big { font-family:'Syne',sans-serif; font-size:80px; line-height:1; font-weight:800; background:linear-gradient(135deg,var(--pink) 30%,var(--cyan) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 30px rgba(255,0,80,0.2)); }
+.price-eur { font-size:22px; color:var(--white-dim); margin-bottom:12px; font-weight:300; }
+.price-eco { display:inline-flex; align-items:center; gap:6px; background:rgba(0,242,234,0.08); color:var(--cyan); border:1px solid rgba(0,242,234,0.18); padding:5px 14px; border-radius:6px; font-size:12px; font-weight:700; margin-bottom:28px; letter-spacing:0.3px; }
+.incl { list-style:none; margin-bottom:32px; display:flex; flex-direction:column; gap:11px; }
+.incl li { display:flex; align-items:flex-start; gap:11px; font-size:13.5px; padding:2px 0; }
+.incl-check { width:20px; height:20px; background:rgba(0,242,234,0.08); border:1px solid rgba(0,242,234,0.22); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--cyan); font-size:9px; flex-shrink:0; margin-top:2px; font-weight:700; }
+
+.btn-buy {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  width:100%; background:linear-gradient(135deg, var(--pink) 0%, #C8003A 100%);
+  color:#fff; padding:21px; border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif; font-size:17px; font-weight:700;
+  text-decoration:none; border:none; cursor:pointer;
+  transition:all 0.3s cubic-bezier(.23,1,.32,1);
+  box-shadow:0 6px 40px rgba(255,0,80,0.35), 0 1px 0 rgba(255,255,255,0.1) inset;
+  position:relative; overflow:hidden; letter-spacing:0.3px;
+}
+.btn-buy::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent); transform:translateX(-100%); transition:transform 0.6s; }
+.btn-buy:hover::before { transform:translateX(100%); }
+.btn-buy:hover { transform:translateY(-3px); box-shadow:0 12px 56px rgba(255,0,80,0.5), 0 1px 0 rgba(255,255,255,0.1) inset; filter:brightness(1.05); }
+.btn-buy:active { transform:translateY(0); }
+
+.secure-row { display:flex; align-items:center; justify-content:center; gap:20px; margin-top:20px; flex-wrap:wrap; }
+.secure-item { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted); letter-spacing:0.2px; }
+.secure-item span { color:rgba(0,242,234,0.7); }
+
+/* COUNTDOWN */
+.countdown-wrap { background:rgba(255,0,80,0.04); border:1px solid rgba(255,0,80,0.15); border-radius:var(--radius-md); padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:28px; flex-wrap:wrap; }
+.cd-txt strong { display:block; color:var(--pink); font-size:13px; margin-bottom:3px; letter-spacing:0.2px; }
+.cd-txt span { font-size:11px; color:var(--muted); }
+.cd-units { display:flex; gap:8px; }
+.cd-unit { background:var(--card); border:1px solid var(--border-bright); border-radius:var(--radius-sm); padding:10px 14px; text-align:center; min-width:54px; }
+.cd-num { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--pink); line-height:1; }
+.cd-lbl { font-size:8px; color:var(--muted); text-transform:uppercase; letter-spacing:2px; margin-top:2px; }
+
+/* FAQ */
+.faq-wrap { max-width:680px; margin:56px auto 0; display:flex; flex-direction:column; gap:8px; }
+.faq-item { background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; transition:border-color 0.3s, background 0.3s; }
+.faq-item:hover { border-color:var(--border-bright); background:var(--card-hover); }
+.faq-item.open { border-color:rgba(255,0,80,0.2); background:var(--card-hover); }
+.faq-q { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; cursor:pointer; font-weight:600; font-size:14px; gap:14px; user-select:none; }
+.faq-ico { width:26px; height:26px; border-radius:50%; background:rgba(255,0,80,0.07); border:1px solid rgba(255,0,80,0.1); display:flex; align-items:center; justify-content:center; color:var(--pink); font-size:16px; flex-shrink:0; transition:transform 0.35s cubic-bezier(.23,1,.32,1), background 0.3s; font-weight:300; line-height:1; }
+.faq-item.open .faq-ico { transform:rotate(45deg); background:rgba(255,0,80,0.15); border-color:rgba(255,0,80,0.25); }
+.faq-a { max-height:0; overflow:hidden; transition:max-height 0.45s ease, padding 0.3s; font-size:13px; color:var(--muted); line-height:1.75; padding:0 22px; }
+.faq-item.open .faq-a { max-height:200px; padding:0 22px 20px; }
+
+/* FOOTER */
+footer { background:var(--dark); border-top:1px solid var(--border); padding:60px 24px 40px; text-align:center; position:relative; overflow:hidden; }
+footer::before { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:600px; height:1px; background:linear-gradient(90deg,transparent,rgba(255,0,80,0.15),transparent); }
+.foot-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:26px; letter-spacing:2px; background:linear-gradient(90deg,var(--pink),var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:14px; }
+footer p { font-size:13px; color:var(--muted); max-width:440px; margin:0 auto; line-height:1.65; }
+.foot-links { display:flex; justify-content:center; gap:28px; margin:22px 0; flex-wrap:wrap; }
+.foot-links a { color:var(--muted); text-decoration:none; font-size:12px; transition:color 0.2s; letter-spacing:0.2px; }
+.foot-links a:hover { color:var(--white-dim); }
+.foot-copy { font-size:11px; color:#2E2E3A; margin-top:24px; letter-spacing:0.3px; }
+
+/* ANIMATIONS */
+@keyframes fadeSlideUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s cubic-bezier(.23,1,.32,1), transform 0.7s cubic-bezier(.23,1,.32,1); }
+.reveal.in { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:0.1s; }
+.reveal-delay-2 { transition-delay:0.2s; }
+.reveal-delay-3 { transition-delay:0.3s; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav { padding:12px 18px; }
+  nav.scrolled { padding:8px 18px; }
+  .nav-price { display:none; }
+  .floating-stats { flex-wrap:nowrap; }
+  .fstat { padding:18px 24px; }
+  .fstat-num { font-size:28px; }
+  .chap-grid { grid-template-columns:1fr; border-radius:var(--radius-md); }
+  .chap { border-right:none !important; }
+  .chap:nth-last-child(-n+2) { border-bottom:1px solid var(--border); }
+  .chap:last-child { border-bottom:none; }
+  .bonus-card { grid-column:auto; }
+  .pricing-card { padding:28px 20px; border-radius:var(--radius-lg); }
+  .countdown-wrap { justify-content:center; text-align:center; }
+  .price-big { font-size:64px; }
+  .section { padding:72px 18px; }
+}
+
+@media(max-width:480px){
+  .floating-stats { flex-direction:column; }
+  .fstat::after { display:none; }
+  .fstat { border-bottom:1px solid var(--border-bright); }
+  .fstat:last-child { border-bottom:none; }
+  .hero-title { letter-spacing:-1px; }
+  .btn-main { padding:17px 32px; font-size:15px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- CURSOR -->
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+
+<nav id="nav">
+  <div class="nav-logo">VIRAL FORMULA</div>
+  <div class="nav-right">
+    <div class="nav-price">E-book · <span>27€</span></div>
+    <a href="#pricing" class="nav-btn">Obtenir l'e-book →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="live-badge"><div class="live-dot"></div> Disponible maintenant</div>
+
+<h1 class="hero-title">
+  <span class="t1">PASSE À</span>
+  <span class="t2">VIRAL</span>
+  <span class="t3">SUR TIKTOK</span>
+</h1>
+
+<p class="hero-sub">
+  Le guide complet et honnête pour comprendre l'algorithme TikTok, créer des vidéos qui captivent et <b>commencer à construire ton audience dès aujourd'hui</b>.
+</p>
+
+<div class="hero-cta">
+  <a href="#pricing" class="btn-main">
+    Je veux l'e-book — 27€ <span>→</span>
+  </a>
+  <div class="hero-note">
+    <span>⚡</span> Téléchargement immédiat après paiement
+  </div>
+</div>
+
+<div class="floating-stats">
+  <div class="fstat">
+    <div class="fstat-num">5</div>
+    <div class="fstat-lbl">Chapitres</div>
+  </div>
+  <div class="fstat">
+    <div class="fstat-num">80+</div>
+    <div class="fstat-lbl">Pages</div>
+  </div>
+  <div class="fstat">
+    <div class="fstat-num">2</div>
+    <div class="fstat-lbl">Bonus inclus</div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<!-- TICKER -->
+
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Algorithme TikTok</b> — Comprends comment il fonctionne vraiment</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Hooks viraux</b> — 50 scripts prêts à utiliser</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Stratégie de croissance</b> — De 0 à tes premiers abonnés</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Monétisation</b> — Les vraies méthodes accessibles</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Production</b> — Tourner pro avec ton smartphone</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Calendrier 30 jours</b> — Plan de contenu inclus en bonus</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Guide CapCut</b> — Monter rapidement comme un créateur</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Algorithme TikTok</b> — Comprends comment il fonctionne vraiment</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Hooks viraux</b> — 50 scripts prêts à utiliser</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Stratégie de croissance</b> — De 0 à tes premiers abonnés</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Monétisation</b> — Les vraies méthodes accessibles</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Production</b> — Tourner pro avec ton smartphone</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Calendrier 30 jours</b> — Plan de contenu inclus en bonus</span>
+    <span class="ticker-item"><span class="ticker-sep">✦</span> <b>Guide CapCut</b> — Monter rapidement comme un créateur</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+
+<section class="section">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-label">Le problème</p>
+      <h2 class="s-title">Pourquoi tes vidéos<br>restent dans l'ombre</h2>
+      <p class="s-body">Tu publies, tu attends… et rien ne se passe. Ce n'est pas un manque de talent. C'est un manque de méthode.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-card reveal reveal-delay-1">
+        <div class="prob-icon">😤</div>
+        <h3>Tu postes dans le vide</h3>
+        <p>Tes vidéos stagnent à quelques centaines de vues et tu ne comprends pas pourquoi d'autres percent avec des sujets similaires.</p>
+      </div>
+      <div class="prob-card reveal reveal-delay-2">
+        <div class="prob-icon">🤷</div>
+        <h3>L'algorithme est flou</h3>
+        <p>Tu ne sais pas ce que TikTok pousse vraiment, ni comment lui donner les bons signaux pour que tes vidéos soient distribuées.</p>
+      </div>
+      <div class="prob-card reveal reveal-delay-3">
+        <div class="prob-icon">😰</div>
+        <h3>Pas d'idées de contenu</h3>
+        <p>Tu passes plus de temps à chercher quoi filmer qu'à filmer. Tu manques d'un système pour générer des idées rapidement.</p>
+      </div>
+      <div class="prob-card reveal">
+        <div class="prob-icon">💸</div>
+        <h3>Aucune monétisation</h3>
+        <p>Tu vois des créateurs parler de revenus TikTok mais tu ne sais pas comment transformer une audience en argent réel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+
+<section class="section chap-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="s-label">Contenu de l'e-book</p>
+      <h2 class="s-title">5 chapitres + 2 bonus</h2>
+      <p class="s-body" style="margin:0 auto">Un guide structuré, actionnable et honnête. Pas de promesses magiques — des méthodes concrètes à appliquer.</p>
+    </div>
+    <div class="chap-grid reveal">
+      <div class="chap">
+        <div class="chap-big">01</div>
+        <div class="chap-tag">Fondations</div>
+        <h3>L'algorithme TikTok expliqué</h3>
+        <p>Comment TikTok décide de distribuer ou d'enterrer une vidéo — les mécanismes réels.</p>
+        <ul>
+          <li>Le système de distribution par paliers</li>
+          <li>Les 3 signaux qui comptent vraiment</li>
+          <li>Pourquoi les abonnés comptent moins que tu ne crois</li>
+        </ul>
+      </div>
+      <div class="chap">
+        <div class="chap-big">02</div>
+        <div class="chap-tag">Contenu</div>
+        <h3>Créer des vidéos qui captivent</h3>
+        <p>La structure des vidéos qui retiennent l'attention — applicable à n'importe quel sujet.</p>
+        <ul>
+          <li>Le hook parfait en moins de 3 secondes</li>
+          <li>La structure narrative qui retient jusqu'à la fin</li>
+          <li>50 idées de contenu à fort potentiel</li>
+        </ul>
+      </div>
+      <div class="chap">
+        <div class="chap-big">03</div>
+        <div class="chap-tag">Croissance</div>
+        <h3>Développer ton audience</h3>
+        <p>Les stratégies pour gagner tes premiers abonnés et maintenir une croissance régulière.</p>
+        <ul>
+          <li>Fréquence et horaires de publication optimaux</li>
+          <li>Utiliser les trends sans se noyer dans la masse</li>
+          <li>Le système de collaborations entre créateurs</li>
+        </ul>
+      </div>
+      <div class="chap">
+        <div class="chap-big">04</div>
+        <div class="chap-tag">Production</div>
+        <h3>Filmer et monter efficacement</h3>
+        <p>Créer des vidéos propres et professionnelles avec juste un smartphone.</p>
+        <ul>
+          <li>Setup minimaliste à moins de 50€</li>
+          <li>Workflow : 1 vidéo en 30 minutes</li>
+          <li>Les outils de montage recommandés</li>
+        </ul>
+      </div>
+      <div class="chap">
+        <div class="chap-big">05</div>
+        <div class="chap-tag">Monétisation</div>
+        <h3>Transformer ton audience en revenus</h3>
+        <p>Les méthodes réelles pour commencer à gagner de l'argent avec TikTok.</p>
+        <ul>
+          <li>Creator Rewards Program & Lives</li>
+          <li>Affiliation et partenariats sponsorisés</li>
+          <li>Vente de produits digitaux depuis TikTok</li>
+        </ul>
+      </div>
+      <div class="chap bonus-card">
+        <div class="chap-big">🎁</div>
+        <div class="chap-tag bonus-tag">Bonus inclus</div>
+        <h3>Pack Ressources — 2 guides offerts</h3>
+        <p>En plus de l'e-book principal, tu reçois deux ressources prêtes à l'emploi pour passer à l'action immédiatement.</p>
+        <ul>
+          <li>Calendrier de contenu 30 jours clé en main (PDF)</li>
+          <li>Mini-guide montage CapCut pas à pas (PDF)</li>
+          <li>50 scripts de hooks prêts à copier-coller</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="section">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="s-label">Ils ont appliqué la méthode</p>
+      <h2 class="s-title">Des premiers résultats concrets</h2>
+      <p class="s-body" style="margin:0 auto">Des résultats réels, pas des promesses. La méthode fonctionne si tu l'appliques.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testi-txt">"J'avais 0 abonné et aucune idée de comment commencer. Après avoir suivi le guide chapitre par chapitre, ma 4e vidéo a fait 18 000 vues. J'ai passé les 1 000 abonnés en 2 semaines."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(255,0,80,0.12);color:var(--pink)">S</div>
+          <div class="testi-info">
+            <h4>Sofia M.</h4>
+            <p>Créatrice lifestyle</p>
+            <div class="testi-badge">+1 000 abonnés en 2 semaines</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testi-txt">"Ce que j'aimais c'est que le guide explique vraiment le pourquoi, pas juste le quoi. J'ai compris l'algorithme et ma dernière vidéo a fait 220 000 vues. Je suis encore sous le choc."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(0,242,234,0.1);color:var(--cyan)">K</div>
+          <div class="testi-info">
+            <h4>Karim B.</h4>
+            <p>Contenu finance & économie</p>
+            <div class="testi-badge">Vidéo à 220K vues</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi reveal reveal-delay-3">
+        <div class="stars">★★★★★</div>
+        <p class="testi-txt">"J'ai mis en place le système d'affiliation expliqué au chapitre 5 et j'ai gagné mes premiers 50€ grâce à l'e-book. C'est que le début mais ça prouve que c'est possible."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:rgba(255,208,96,0.1);color:var(--gold)">A</div>
+          <div class="testi-info">
+            <h4>Amélie R.</h4>
+            <p>Créatrice mode & lifestyle</p>
+            <div class="testi-badge">Premiers 50€ générés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS SECTION -->
+
+<section class="section bonus-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="s-label">🎁 Pack Bonus inclus</p>
+      <h2 class="s-title">2 ressources offertes<br>avec l'e-book</h2>
+      <p class="s-body" style="margin:0 auto">Reçus automatiquement avec ton achat. Téléchargeables immédiatement.</p>
+    </div>
+    <div class="bonus-items">
+      <div class="bonus-item reveal reveal-delay-1">
+        <div class="bonus-item-icon">📅</div>
+        <h3>Calendrier de contenu 30 jours</h3>
+        <p>Un plan de publication complet jour par jour. Plus besoin de se demander quoi poster — tout est planifié. Format PDF prêt à imprimer.</p>
+        <div class="val">Offert avec l'e-book</div>
+      </div>
+      <div class="bonus-item reveal reveal-delay-2">
+        <div class="bonus-item-icon">🎬</div>
+        <h3>Mini-guide montage CapCut</h3>
+        <p>Les fonctionnalités essentielles de CapCut expliquées pas à pas — sous-titres automatiques, transitions, effets. Idéal pour les débutants. Format PDF illustré.</p>
+        <div class="val">Offert avec l'e-book</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+
+<section class="section" id="pricing" style="background:var(--dark);border-top:1px solid var(--border)">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <p class="s-label">Accès complet</p>
+      <h2 class="s-title">Un seul paiement.<br>Accès permanent.</h2>
+      <p class="s-body" style="margin:0 auto 40px">Télécharge l'e-book + les 2 bonus immédiatement après ton paiement.</p>
+    </div>
+
+<div class="pricing-wrap reveal">
+  <div class="pricing-card">
+    <div class="pricing-pill">🔥 Lancement</div>
+    <div class="pricing-name">Viral Formula — Accès Complet</div>
+    <div class="pricing-desc">PDF téléchargeable · Accès immédiat · Mises à jour incluses</div>
+
+    <div class="countdown-wrap">
+      <div class="cd-txt">
+        <strong>Prix de lancement</strong>
+        <span>Offre limitée — expire dans :</span>
+      </div>
+      <div class="cd-units">
+        <div class="cd-unit"><div class="cd-num" id="cdh">11</div><div class="cd-lbl">H</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cdm">47</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cds">33</div><div class="cd-lbl">Sec</div></div>
+      </div>
+    </div>
+
+    <div class="price-old">Valeur : 47€</div>
+    <div class="price-row">
+      <div class="price-big">27</div>
+      <div class="price-eur">€</div>
+    </div>
+    <div class="price-eco">✅ Tu économises 20€</div>
+
+    <ul class="incl">
+      <li><div class="incl-check">✓</div> E-book complet — 5 chapitres (80+ pages)</li>
+      <li><div class="incl-check">✓</div> 50 scripts de hooks prêts à copier-coller</li>
+      <li><div class="incl-check">✓</div> <b>Bonus 1</b> — Calendrier de contenu 30 jours (PDF)</li>
+      <li><div class="incl-check">✓</div> <b>Bonus 2</b> — Mini-guide montage CapCut (PDF)</li>
+      <li><div class="incl-check">✓</div> Mises à jour futures gratuites</li>
+      <li><div class="incl-check">✓</div> Téléchargement immédiat sur tous tes appareils</li>
+    </ul>
+
+    <a href="https://payhip.com/b/4IQps" class="btn-buy" target="_blank">
+      🚀 Obtenir l'accès maintenant — 27€
+    </a>
+
+    <div class="secure-row">
+      <div class="secure-item"><span>🔒</span> Paiement sécurisé Stripe</div>
+      <div class="secure-item"><span>⚡</span> Accès immédiat</div>
+      <div class="secure-item"><span>📱</span> Compatible mobile</div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="s-label">FAQ</p>
+      <h2 class="s-title">Questions fréquentes</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Est-ce que ça fonctionne si je pars de zéro ?
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Oui. Le guide est conçu pour les débutants complets. Il part des bases et avance progressivement. Si tu pars de 0, c'est même le meilleur moment pour appliquer les bonnes méthodes dès le début.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Comment je reçois l'e-book et les bonus ?
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Dès que ton paiement est confirmé, tu reçois un email automatique avec les liens de téléchargement. Les fichiers PDF sont accessibles immédiatement sur ton téléphone, tablette ou ordinateur.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Pour quelle niche est-ce que ça fonctionne ?
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Les principes de l'algorithme et de la viralité s'appliquent à toutes les niches : finance, mode, humour, cuisine, lifestyle, sport, gaming... Le guide donne des exemples concrets pour différents types de contenu.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Est-ce que les résultats sont garantis ?
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Non. Les résultats dépendent de ton travail, de ta régularité et de ta niche. Ce guide te donne les bonnes méthodes — les résultats dépendent de toi. Comme tout apprentissage, plus tu appliques, plus tu progresses.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Est-ce que j'ai besoin d'équipement professionnel ?
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Non. Un smartphone suffit. Le chapitre 4 t'explique comment obtenir un rendu propre avec ton téléphone et quelques accessoires optionnels à moins de 50€. Le guide CapCut offert en bonus t'aide pour le montage.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Est-ce que le contenu est à jour en 2025 ?
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a">Oui. Le guide est basé sur le fonctionnement actuel de TikTok en 2025. Et comme les mises à jour futures sont incluses gratuitement, tu resteras toujours à jour si l'algorithme évolue.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="foot-logo">VIRAL FORMULA</div>
+  <p>Un guide pratique pour comprendre TikTok, créer du contenu qui capte l'attention et développer ton audience.</p>
+  <div class="foot-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">CGV</a>
+    <a href="#">Contact</a>
+    <a href="#">Politique de confidentialité</a>
+  </div>
+  <div class="foot-copy">© 2025 Viral Formula · Tous droits réservés · Produit digital non remboursable</div>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+(function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.nav-btn,.btn-main,.btn-buy').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cur.style.transform='translate(-50%,-50%) scale(2.5)'; cur.style.opacity='0.6'; ring.style.width='56px'; ring.style.height='56px'; });
+  el.addEventListener('mouseleave',()=>{ cur.style.transform='translate(-50%,-50%) scale(1)'; cur.style.opacity='1'; ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'), i*70);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement;
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open) item.classList.add('open');
+}
+
+// Countdown
+let h=11,m=47,s=33;
+setInterval(()=>{
+  s--; if(s<0){s=59;m--;} if(m<0){m=59;h--;} if(h<0){h=m=s=0;}
+  document.getElementById('cdh').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdm').textContent=String(m).padStart(2,'0');
+  document.getElementById('cds').textContent=String(s).padStart(2,'0');
+},1000);
+
+// Nav scroll effect
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+</script>
+
+</body>
+</html>
